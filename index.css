@@ -1,0 +1,416 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+  padding: 20px;
+  background-size: cover;
+  transition: background 1s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+body {
+  animation: gradient-animation 10s infinite alternate ease-in-out;
+}
+/* Tambahkan ini di bagian atas file CSS */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.suggestions-dropdown {
+  display: none;
+  position: absolute;
+  background: rgba(30, 33, 58, 0.95);
+  border-radius: 0 0 10px 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.suggestion-item {
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.suggestion-item:hover, .suggestion-item.highlighted {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.suggestion-item i {
+  color: #72edf2;
+}
+
+/* Scrollbar styling */
+.suggestions-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.suggestions-dropdown::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.suggestions-dropdown::-webkit-scrollbar-thumb {
+  background: rgba(114, 237, 242, 0.5);
+  border-radius: 3px;
+}
+
+.suggestions-dropdown::-webkit-scrollbar-thumb:hover {
+  background: rgba(114, 237, 242, 0.8);
+}
+
+/* Input container positioning */
+.input-container {
+  position: relative;
+  width: 100%;
+}
+
+#location {
+  position: relative;
+  z-index: 1001;
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 16px;
+  backdrop-filter: blur(5px);
+}
+
+#location:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(114, 237, 242, 0.3);
+}
+
+.weather-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Perbarui background colors untuk masing-masing cuaca */
+#clear-bg {
+  background: linear-gradient(135deg, #72edf2, #5151e5, #72edf2);
+}
+
+#clouds-bg {
+  background: linear-gradient(135deg, #bdc3c7, #2c3e50, #bdc3c7);
+}
+
+#rain-bg {
+  background: linear-gradient(135deg, #373b44, #4286f4, #373b44);
+}
+
+#snow-bg {
+  background: linear-gradient(135deg, #e6e9f0, #eef1f5, #e6e9f0);
+}
+
+#thunderstorm-bg {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364, #0f2027);
+}
+
+.weather-bg.active {
+  opacity: 1;
+}
+
+.weather-bg.active {
+  opacity: 1;
+}
+
+#lottie-countainer {
+  z-index: 0;
+}
+
+/* Animasi Salju */
+#snow-bg {
+  background: linear-gradient(to bottom, #e6e9f0, #eef1f5);
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* Animasi Hujan */
+#rain-bg {
+  background: linear-gradient(to bottom, #373b44, #4286f4);
+}
+
+.raindrop {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: rain linear infinite;
+}
+
+@keyframes rain {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* Animasi Petir */
+#thunderstorm-bg {
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+}
+
+.lightning {
+  position: absolute;
+  width: 3px;
+  height: 30px;
+  background: yellow;
+  opacity: 0;
+  animation: lightning 4s infinite;
+}
+
+@keyframes lightning {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  2% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0;
+  }
+  9% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Mode Salju - Teks Hitam */
+.snow-mode {
+  color: #000;
+}
+
+.snow-mode #left-temperature,
+.snow-mode #left-location,
+.snow-mode #left-time,
+.snow-mode #left-weather,
+.snow-mode #feels-like,
+.snow-mode #humidity,
+.snow-mode #wind,
+.snow-mode #pressure,
+.snow-mode #visibility,
+.snow-mode #clouds,
+.snow-mode h2,
+.snow-mode .detail span {
+  color: #000 !important;
+}
+
+.snow-mode .detail i {
+  color: #333 !important;
+}
+
+/* Pastikan background salju cukup terang */
+#snow-bg {
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 50, 70, 0.7),
+    rgba(10, 20, 30, 0.9)
+  ) !important;
+}
+
+#container-left {
+  max-width: 40%;
+  padding-left: 30px;
+  padding-bottom: 40px;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-self: self-end;
+  z-index: 10;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+#container-left h1 {
+  font-size: 70px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+#container-left .location-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#container-left p {
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+.location-info h2 {
+  font-size: 40px;
+  font-weight: bold;
+}
+
+#container-left .details {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+}
+
+#left-weather i {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+#container-right {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 30%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.274);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  gap: 30px;
+  z-index: 10;
+}
+
+#weather-form {
+  width: 80%;
+  display: flex;
+  justify-content: center;
+}
+
+#weather-form input {
+  flex: 1;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 16px;
+}
+
+#weather-form input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  width: 100%;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.detail:hover {
+  transform: translateY(-3px);
+}
+
+.detail i {
+  font-size: 18px;
+  color: #72edf2;
+}
+
+.detail span:first-of-type {
+  font-weight: 500;
+  flex: 1;
+}
+
+.detail span:last-of-type {
+  font-weight: bold;
+}
+
+#chart-container {
+  width: 100%;
+  height: 250px;
+  margin-top: 10px;
+}
+
+#chart-container h2 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  margin-left: 0;
+  text-align: center;
+}
+
+#temperature-chart {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+canvas {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+@media (max-width: 768px) {
+  #container-left {
+    max-width: 60%;
+  }
+
+  #container-right {
+    width: 40%;
+  }
+
+  .weather-details {
+    grid-template-columns: 1fr;
+  }
+}
