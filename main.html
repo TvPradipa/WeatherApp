@@ -1,17 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Weather</title>
+    <title>Weather App</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Your original CSS -->
     <link rel="stylesheet" href="index.css" />
+
+    <!-- Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
     />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      #container-left,
+      #container-right {
+        position: absolute !important;
+      }
+
+      .input-container input {
+        background: rgba(255, 255, 255, 0.2) !important;
+        border: none !important;
+        color: white !important;
+      }
+
+      .input-container input:focus {
+        box-shadow: 0 0 0 2px rgba(114, 237, 242, 0.3) !important;
+        background: rgba(255, 255, 255, 0.2) !important;
+      }
+
+      .input-container input::placeholder {
+        color: rgba(255, 255, 255, 0.7) !important;
+      }
+
+      /* Suggestions dropdown with Bootstrap styling */
+      .suggestions-dropdown {
+        background: rgba(30, 33, 58, 0.95) !important;
+        border-radius: 0 0 10px 10px !important;
+        backdrop-filter: blur(10px);
+      }
+
+      .suggestion-item {
+        transition: all 0.2s ease;
+      }
+
+      .suggestion-item:hover {
+        background: rgba(255, 255, 255, 0.15) !important;
+        transform: translateX(5px);
+      }
+    </style>
   </head>
-  <body>
+
+  <body class="position-relative overflow-hidden">
     <!-- Weather Backgrounds -->
     <div class="weather-bg" id="clear-bg"></div>
     <div class="weather-bg" id="clouds-bg"></div>
@@ -20,69 +77,85 @@
     <div class="weather-bg" id="thunderstorm-bg"></div>
 
     <div id="lottie-container"></div>
-    <!-- Container Left -->
-    <div id="container-left">
+
+    <!-- Container Left - with Bootstrap text utilities -->
+    <div id="container-left" class="text-start">
       <div class="location-info">
-        <h1 id="left-temperature">--°C</h1>
-        <h2 id="left-location">City</h2>
+        <h1 id="left-temperature" class="display-1 fw-bold mb-0">--°C</h1>
+        <h2 id="left-location" class="display-4 fw-bold ms-3 mb-0">City</h2>
       </div>
-      <div class="details">
-        <p id="left-time">--:-- --</p>
-        <p id="left-weather"><i class="fas fa-question"></i> --</p>
+      <div class="details mt-3">
+        <p id="left-time" class="lead mb-1">--:-- --</p>
+        <p id="left-weather" class="lead mb-0">
+          <i class="fas fa-question me-2"></i> --
+        </p>
       </div>
     </div>
 
-    <!-- Container Right -->
-    <div id="container-right">
-      <form id="weather-form">
-        <input type="text" id="location" placeholder="Enter City" required />
+    <!-- Container Right - with Bootstrap components -->
+    <div id="container-right" class="shadow-lg">
+      <form id="weather-form" class="w-75">
+        <div class="input-container position-relative w-100">
+          <input
+            type="text"
+            id="location"
+            class="form-control bg-white bg-opacity-25 text-white border-0 rounded-3 py-3 px-4"
+            placeholder="Enter City"
+            required
+          />
+        </div>
       </form>
 
-      <div id="weather-info">
-        <h2>Weather Details</h2>
+      <div id="weather-info" class="w-100">
+        <h2 class="h4 text-center mb-4 fw-semibold">Weather Details</h2>
         <div class="weather-details">
-          <div class="detail">
-            <i class="fas fa-temperature-high"></i>
-            <span>Feels Like:</span>
-            <span id="feels-like">--°C</span>
+          <div class="detail d-flex align-items-center gap-3 p-3 rounded-3">
+            <i class="fas fa-temperature-high fa-lg"></i>
+            <span class="flex-grow-1 fw-medium">Feels Like:</span>
+            <span id="feels-like" class="fw-bold">--°C</span>
           </div>
-          <div class="detail">
-            <i class="fas fa-tint"></i>
-            <span>Humidity:</span>
-            <span id="humidity">--%</span>
+          <div class="detail d-flex align-items-center gap-3 p-3 rounded-3">
+            <i class="fas fa-tint fa-lg"></i>
+            <span class="flex-grow-1 fw-medium">Humidity:</span>
+            <span id="humidity" class="fw-bold">--%</span>
           </div>
-          <div class="detail">
-            <i class="fas fa-wind"></i>
-            <span>Wind:</span>
-            <span id="wind">-- m/s</span>
+          <div class="detail d-flex align-items-center gap-3 p-3 rounded-3">
+            <i class="fas fa-wind fa-lg"></i>
+            <span class="flex-grow-1 fw-medium">Wind:</span>
+            <span id="wind" class="fw-bold">-- m/s</span>
           </div>
-          <div class="detail">
-            <i class="fas fa-compress-alt"></i>
-            <span>Pressure:</span>
-            <span id="pressure">-- hPa</span>
+          <div class="detail d-flex align-items-center gap-3 p-3 rounded-3">
+            <i class="fas fa-compress-alt fa-lg"></i>
+            <span class="flex-grow-1 fw-medium">Pressure:</span>
+            <span id="pressure" class="fw-bold">-- hPa</span>
           </div>
-          <div class="detail">
-            <i class="fas fa-eye"></i>
-            <span>Visibility:</span>
-            <span id="visibility">-- km</span>
+          <div class="detail d-flex align-items-center gap-3 p-3 rounded-3">
+            <i class="fas fa-eye fa-lg"></i>
+            <span class="flex-grow-1 fw-medium">Visibility:</span>
+            <span id="visibility" class="fw-bold">-- km</span>
           </div>
-          <div class="detail">
-            <i class="fas fa-cloud"></i>
-            <span>Clouds:</span>
-            <span id="clouds">--%</span>
+          <div class="detail d-flex align-items-center gap-3 p-3 rounded-3">
+            <i class="fas fa-cloud fa-lg"></i>
+            <span class="flex-grow-1 fw-medium">Clouds:</span>
+            <span id="clouds" class="fw-bold">--%</span>
           </div>
         </div>
       </div>
 
-      <div id="chart-container">
-        <h2>Temperature Forecast</h2>
-        <canvas id="temperature-chart"></canvas>
+      <div id="chart-container" class="w-100 mt-3">
+        <h2 class="h5 text-center mb-3 fw-semibold">Temperature Forecast</h2>
+        <canvas
+          id="temperature-chart"
+          class="w-100 rounded-3 p-3"
+          style="background: rgba(255, 255, 255, 0.1)"
+        ></canvas>
       </div>
     </div>
 
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.9.6/lottie.min.js"></script>
-
     <script src="main.js"></script>
   </body>
 </html>

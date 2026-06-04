@@ -113,23 +113,23 @@ const apiKey = "afcb067f0896e44456fa97203ebf0bba";
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.getElementById("weather-form");
   const locationInput = document.getElementById("location");
-  
+
   // Create dropdown container with correct positioning
   const suggestionsDropdown = document.createElement("div");
   suggestionsDropdown.id = "suggestions-dropdown";
   suggestionsDropdown.className = "suggestions-dropdown";
-  
+
   // Position the dropdown properly relative to the input container
   suggestionsDropdown.style.position = "absolute";
   suggestionsDropdown.style.width = "100%";
   suggestionsDropdown.style.display = "none";
   suggestionsDropdown.style.zIndex = "1000";
-  
+
   // Make sure the input container has relative positioning for proper dropdown alignment
   const inputContainer = document.createElement("div");
   inputContainer.className = "input-container";
   inputContainer.style.position = "relative";
-  
+
   // Replace the input with our container
   locationInput.parentNode.insertBefore(inputContainer, locationInput);
   inputContainer.appendChild(locationInput);
@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
   locationInput.addEventListener("input", async function (e) {
     clearTimeout(debounceTimer);
     const query = e.target.value.trim();
-    
+
     // Clear the selected location data when user starts typing again
     selectedLocation = {
       name: "",
@@ -214,16 +214,16 @@ document.addEventListener("DOMContentLoaded", function () {
           const response = await fetch(
             `https://api.openweathermap.org/geo/1.0/direct?q=${query}&limit=5&appid=${apiKey}`
           );
-          
+
           if (!response.ok) {
             throw new Error(`Error: ${response.status}`);
           }
-          
+
           const locations = await response.json();
 
           // Clear previous suggestions
           suggestionsDropdown.innerHTML = "";
-          
+
           if (locations.length === 0) {
             suggestionsDropdown.style.display = "none";
             return;
@@ -233,27 +233,27 @@ document.addEventListener("DOMContentLoaded", function () {
           locations.forEach((loc) => {
             const suggestionItem = document.createElement("div");
             suggestionItem.className = "suggestion-item";
-            
+
             // Create a more detailed display text to differentiate between locations with same name
             let displayText = loc.name;
             if (loc.state) displayText += `, ${loc.state}`;
             if (loc.country) displayText += `, ${loc.country}`;
-            
+
             // Add icon
             const icon = document.createElement("i");
             icon.className = "fas fa-map-marker-alt";
             suggestionItem.appendChild(icon);
-            
+
             // Add text
             const text = document.createElement("span");
             text.textContent = displayText;
             suggestionItem.appendChild(text);
-            
+
             // Set click event with location data stored for accurate API calls
             suggestionItem.addEventListener("click", () => {
               locationInput.value = displayText;
               suggestionsDropdown.style.display = "none";
-              
+
               // Store the full location data for accurate API calls
               selectedLocation = {
                 name: loc.name,
@@ -263,17 +263,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 lon: loc.lon,
                 display: displayText // Simpan teks tampilan lengkap
               };
-              
+
               // Use coordinates for more accurate weather data
               fetchWeatherByLocation(loc.lat, loc.lon);
             });
-            
+
             suggestionsDropdown.appendChild(suggestionItem);
           });
-          
+
           // Show dropdown
           suggestionsDropdown.style.display = "block";
-          
+
         } catch (error) {
           console.error("Error fetching locations:", error);
           suggestionsDropdown.style.display = "none";
@@ -288,10 +288,10 @@ document.addEventListener("DOMContentLoaded", function () {
   locationInput.addEventListener("keydown", function (e) {
     const items = suggestionsDropdown.querySelectorAll(".suggestion-item");
     if (items.length === 0 || suggestionsDropdown.style.display === "none") return;
-    
+
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
-      
+
       let currentIndex = -1;
       items.forEach((item, index) => {
         if (item.classList.contains("highlighted")) {
@@ -299,13 +299,13 @@ document.addEventListener("DOMContentLoaded", function () {
           item.classList.remove("highlighted");
         }
       });
-      
+
       if (e.key === "ArrowDown") {
         currentIndex = (currentIndex + 1) % items.length;
       } else {
         currentIndex = (currentIndex - 1 + items.length) % items.length;
       }
-      
+
       items[currentIndex].classList.add("highlighted");
       items[currentIndex].scrollIntoView({ block: "nearest" });
     } else if (e.key === "Enter") {
@@ -322,7 +322,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Handle form submission with improved location handling
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    
+
     // If user has selected a location from dropdown, use those coordinates
     if (selectedLocation.lat && selectedLocation.lon) {
       fetchWeatherByLocation(selectedLocation.lat, selectedLocation.lon);
@@ -335,31 +335,31 @@ document.addEventListener("DOMContentLoaded", function () {
         alert("Please enter a location");
       }
     }
-    
+
     suggestionsDropdown.style.display = "none";
   });
-  
+
   async function fetchWeather(location) {
     try {
       // First get location coordinates for more accurate results
       const geoResponse = await fetch(
         `https://api.openweathermap.org/geo/1.0/direct?q=${location}&limit=1&appid=${apiKey}`
       );
-      
+
       if (!geoResponse.ok) throw new Error("Location not found");
-      
+
       const geoData = await geoResponse.json();
-      
+
       if (geoData.length === 0) throw new Error("Location not found");
-      
+
       // Then fetch weather using coordinates for accuracy
       const loc = geoData[0];
-      
+
       // Update selectedLocation
       let displayText = loc.name;
       if (loc.state) displayText += `, ${loc.state}`;
       if (loc.country) displayText += `, ${loc.country}`;
-      
+
       selectedLocation = {
         name: loc.name,
         state: loc.state || "",
@@ -368,9 +368,9 @@ document.addEventListener("DOMContentLoaded", function () {
         lon: loc.lon,
         display: displayText
       };
-      
+
       fetchWeatherByLocation(loc.lat, loc.lon);
-      
+
     } catch (error) {
       alert(error.message);
       console.error("Error:", error);
@@ -386,7 +386,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!weatherResponse.ok) throw new Error("Weather data not found");
 
       const data = await weatherResponse.json();
-      
+
       // Gunakan display text dari selectedLocation jika tersedia
       let locationDisplay;
       if (selectedLocation.display && selectedLocation.lat === lat && selectedLocation.lon === lon) {
@@ -396,15 +396,15 @@ document.addEventListener("DOMContentLoaded", function () {
         locationDisplay = data.name;
         if (data.sys?.country) locationDisplay += `, ${data.sys.country}`;
       }
-      
+
       displayWeather(data, locationDisplay);
 
       const forecastResponse = await fetch(
         `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`
       );
-      
+
       if (!forecastResponse.ok) throw new Error("Forecast data not found");
-      
+
       const forecastData = await forecastResponse.json();
       updateChart(forecastData);
     } catch (error) {
@@ -419,9 +419,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     leftTemp.textContent = `${Math.round(data.main.temp)}°C`;
     leftLocation.textContent = fullLocation;
-    leftWeather.innerHTML = `<i class="${
-      iconMap[iconCode] || "fas fa-question"
-    }"></i> ${weather.description}`;
+    leftWeather.innerHTML = `<i class="${iconMap[iconCode] || "fas fa-question"} me-2"></i> ${weather.description}`;
 
     feelsLike.textContent = `${Math.round(data.main.feels_like)}°C`;
     humidity.textContent = `${data.main.humidity}%`;
